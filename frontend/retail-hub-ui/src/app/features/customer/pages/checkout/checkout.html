@@ -23,14 +23,13 @@
               @if (item.packagingDetails) {
                 <p>{{ item.packagingDetails }}</p>
               }
-              <p>{{ item.quantity }} × {{ effectiveUnitPrice(item) | number:'1.2-2' }}</p>
+              <p>{{ item.quantity }} × &#x20B9;{{ effectiveUnitPrice(item) | number:'1.2-2' }}</p>
             </div>
-            <strong>{{ effectiveLineTotal(item) | number:'1.2-2' }}</strong>
+            <strong>&#x20B9;{{ effectiveLineTotal(item) | number:'1.2-2' }}</strong>
           </article>
         }
         <p class="contract-note">
-          The current order API does not accept a delivery address or delivery instructions.
-          No address will be collected or sent.
+          Delivery details will be confirmed after your order is placed.
         </p>
       </section>
 
@@ -38,11 +37,11 @@
         <h2>Order summary</h2>
         <div class="summary-row">
           <span>Subtotal</span>
-          <strong>{{ subtotal() | number:'1.2-2' }}</strong>
+          <strong>&#x20B9;{{ subtotal() | number:'1.2-2' }}</strong>
         </div>
         <div class="summary-row total">
           <span>Cart total</span>
-          <strong>{{ total() | number:'1.2-2' }}</strong>
+          <strong>&#x20B9;{{ total() | number:'1.2-2' }}</strong>
         </div>
         <p>Final prices and totals are calculated by the server when the order is placed.</p>
         <button type="button" [disabled]="submitting() || isEmpty() || hasStockIssue()" (click)="placeOrder()">

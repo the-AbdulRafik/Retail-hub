@@ -56,7 +56,7 @@
               {{ order.status }}
             </span>
           </div>
-          <p>{{ order.items.length }} line item(s) · {{ order.totalAmount | number:'1.2-2' }}</p>
+          <p>{{ order.items.length }} line item(s) · &#x20B9;{{ order.totalAmount | number:'1.2-2' }}</p>
           <a [routerLink]="['/customer/orders', order.id]" class="details-link">View order details</a>
         </article>
       }
