@@ -32,7 +32,7 @@
               @if (item.packagingDetails) {
                 <p>{{ item.packagingDetails }}</p>
               }
-              <p>Unit price: {{ effectiveUnitPrice(item) | number:'1.2-2' }}</p>
+              <p>Unit price: &#x20B9;{{ effectiveUnitPrice(item) | number:'1.2-2' }}</p>
               <div class="quantity-row">
                 <label [for]="'quantity-' + item.productId">Quantity</label>
                 <div class="quantity-stepper">
@@ -75,7 +75,7 @@
               </button>
             </div>
 
-            <strong class="line-total">{{ effectiveLineTotal(item) | number:'1.2-2' }}</strong>
+            <strong class="line-total">&#x20B9;{{ effectiveLineTotal(item) | number:'1.2-2' }}</strong>
           </article>
         }
       </section>
@@ -84,13 +84,13 @@
         <h2>Order summary</h2>
         <div class="summary-row">
           <span>Items ({{ itemCount() }})</span>
-          <strong>{{ subtotal() | number:'1.2-2' }}</strong>
+          <strong>&#x20B9;{{ subtotal() | number:'1.2-2' }}</strong>
         </div>
         <div class="summary-row total">
           <span>Total</span>
-          <strong>{{ total() | number:'1.2-2' }}</strong>
+          <strong>&#x20B9;{{ total() | number:'1.2-2' }}</strong>
         </div>
-        <p>Discounts and delivery charges are not supported by the current cart contract.</p>
+        <p>Delivery charges, if any, are calculated at checkout.</p>
         @if (isEmpty() || hasStockIssue()) {
           <button type="button" disabled>Proceed to checkout</button>
         } @else {

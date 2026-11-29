@@ -23,7 +23,7 @@
       </div>
       <div>
         <span>Order total</span>
-        <strong>{{ order.totalAmount | number:'1.2-2' }}</strong>
+        <strong>&#x20B9;{{ order.totalAmount | number:'1.2-2' }}</strong>
       </div>
     </section>
 
@@ -49,8 +49,7 @@
         </ol>
       }
       <p class="tracking-note">
-        The API reports the current status and order creation time only; it does not provide
-        timestamps for individual status changes.
+        Status updates may take a few moments to reflect.
       </p>
     </section>
 
@@ -61,9 +60,9 @@
           <div>
             <h3>{{ item.productName }}</h3>
             <p>{{ item.packagingDetails }}</p>
-            <p>{{ item.quantity }} × {{ item.unitPrice | number:'1.2-2' }}</p>
+            <p>{{ item.quantity }} × &#x20B9;{{ item.unitPrice | number:'1.2-2' }}</p>
           </div>
-          <strong>{{ item.lineTotal | number:'1.2-2' }}</strong>
+          <strong>&#x20B9;{{ item.lineTotal | number:'1.2-2' }}</strong>
         </article>
       }
     </section>
