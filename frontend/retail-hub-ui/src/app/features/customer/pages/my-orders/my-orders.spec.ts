@@ -94,4 +94,38 @@ describe('MyOrders', () => {
     expect(component.search()).toBe('ORD-20261130');
     expect(requestedFilters[requestedFilters.length - 1].search).toBe('ORD-20261130');
   });
+
+  it('resets search and status filters to empty and reloads', () => {
+    component.search.set('ORD-999');
+    component.status.set('Confirmed');
+    fixture.detectChanges();
+
+    component.resetFilters();
+    fixture.detectChanges();
+
+    expect(component.search()).toBe('');
+    expect(component.status()).toBe('');
+    expect(component.page()).toBe(1);
+    expect(requestedFilters[requestedFilters.length - 1].search).toBeUndefined();
+    expect(requestedFilters[requestedFilters.length - 1].status).toBeUndefined();
+  });
+
+  it('displays empty state card when customer has no orders', () => {
+    component.orders.set([]);
+    component.loading.set(false);
+    fixture.detectChanges();
+
+    const emptyCard = fixture.nativeElement.querySelector('.state-card');
+    expect(emptyCard.textContent).toContain('No orders found');
+  });
+
+  it('displays error message when order loading fails', () => {
+    component.errorMessage.set('Service temporarily unavailable');
+    component.loading.set(false);
+    fixture.detectChanges();
+
+    const errorAlert = fixture.nativeElement.querySelector('.error-state');
+    expect(errorAlert).toBeTruthy();
+    expect(errorAlert.textContent).toContain('Service temporarily unavailable');
+  });
 });
