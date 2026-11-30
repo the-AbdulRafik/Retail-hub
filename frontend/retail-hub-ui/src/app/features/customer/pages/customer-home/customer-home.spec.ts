@@ -129,4 +129,47 @@ describe('CustomerHome', () => {
     expect(fixture.componentInstance.sortOrder()).toBe('asc');
     expect(activeSortSelect.value).toBe('name:asc');
   });
+
+  it('filters products by selected category and brand, resetting to page 1', () => {
+    const component = fixture.componentInstance;
+    component.page.set(3);
+
+    component.selectCategory(5);
+    expect(component.selectedCategory()).toBe(5);
+    expect(component.page()).toBe(1);
+    expect(requestedFilters.at(-1)?.categoryId).toBe(5);
+
+    const event = { target: { value: '2' } } as unknown as Event;
+    component.selectBrand(event);
+    expect(component.selectedBrand()).toBe(2);
+    expect(component.page()).toBe(1);
+    expect(requestedFilters.at(-1)?.brandId).toBe(2);
+
+    component.selectCategory(null);
+    expect(component.selectedCategory()).toBeNull();
+    expect(requestedFilters.at(-1)?.categoryId).toBeUndefined();
+  });
+
+  it('toggles in-stock only filter and reflects in request filters', () => {
+    const component = fixture.componentInstance;
+    const event = { target: { checked: true } } as unknown as Event;
+
+    component.toggleInStock(event);
+    expect(component.inStockOnly()).toBe(true);
+    expect(requestedFilters.at(-1)?.inStockOnly).toBe(true);
+
+    const uncheckEvent = { target: { checked: false } } as unknown as Event;
+    component.toggleInStock(uncheckEvent);
+    expect(component.inStockOnly()).toBe(false);
+    expect(requestedFilters.at(-1)?.inStockOnly).toBe(false);
+  });
+
+  it('displays empty state message when product list is empty', () => {
+    fixture.componentInstance.products.set([]);
+    fixture.detectChanges();
+
+    const emptyContainer = fixture.nativeElement.querySelector('.empty-state');
+    expect(emptyContainer).toBeTruthy();
+    expect(emptyContainer.textContent).toContain('No products found');
+  });
 });
