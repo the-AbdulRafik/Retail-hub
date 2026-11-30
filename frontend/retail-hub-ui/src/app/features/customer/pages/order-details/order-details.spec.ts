@@ -93,4 +93,23 @@ describe('OrderDetails', () => {
     expect(itemElement.textContent).toContain('500g box');
     expect(itemElement.textContent).toContain('145.00');
   });
+
+  it('displays cancelled state when order status is Cancelled', () => {
+    component.order.set({
+      ...mockOrder,
+      status: 'Cancelled',
+    });
+    fixture.detectChanges();
+
+    expect(component.statusIndex()).toBe(-1);
+    const cancelledText = fixture.nativeElement.querySelector('.cancelled-status');
+    expect(cancelledText).toBeTruthy();
+    expect(cancelledText.textContent).toContain('This order is cancelled.');
+  });
+
+  it('triggers retry request on user action', () => {
+    requestedId = null;
+    component.retry();
+    expect(requestedId).toBe(101);
+  });
 });
