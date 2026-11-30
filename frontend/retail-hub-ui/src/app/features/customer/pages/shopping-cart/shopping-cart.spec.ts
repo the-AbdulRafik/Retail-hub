@@ -158,4 +158,41 @@ describe('ShoppingCart', () => {
     expect(testCartService.isEmpty()).toBe(true);
     expect(testFixture.nativeElement.textContent).toContain('Your cart is empty');
   });
+
+  it('renders image fallback placeholder when image loading fails', () => {
+    cartService.addItem(
+      {
+        productId: 25,
+        productName: 'Broken Image Item',
+        unitPrice: 15,
+        imageUrl: 'http://example.com/broken.png',
+      },
+      1
+    );
+    fixture.detectChanges();
+
+    const img = fixture.nativeElement.querySelector('img') as HTMLImageElement;
+    expect(img).toBeTruthy();
+
+    img.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+
+    const placeholder = fixture.nativeElement.querySelector('.image-placeholder');
+    expect(placeholder).toBeTruthy();
+    expect(placeholder.textContent).toContain('No image');
+  });
+
+  it('accurately calculates subtotal and item count for multiple cart lines', () => {
+    cartService.addItem({ productId: 1, productName: 'A', unitPrice: 10 }, 2);
+    cartService.addItem({ productId: 2, productName: 'B', unitPrice: 20 }, 1);
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.itemCount()).toBe(3);
+    expect(fixture.componentInstance.subtotal()).toBe(40);
+    expect(fixture.componentInstance.total()).toBe(40);
+
+    const summaryRows = fixture.nativeElement.querySelectorAll('.summary-row');
+    expect(summaryRows[0].textContent).toContain('Items (3)');
+    expect(summaryRows[0].textContent).toContain('40.00');
+  });
 });
