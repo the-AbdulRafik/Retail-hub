@@ -129,4 +129,24 @@ describe('CustomerHome', () => {
     expect(fixture.componentInstance.sortOrder()).toBe('asc');
     expect(activeSortSelect.value).toBe('name:asc');
   });
+
+  it('filters products by selected category and brand, resetting to page 1', () => {
+    const component = fixture.componentInstance;
+    component.page.set(3);
+
+    component.selectCategory(5);
+    expect(component.selectedCategory()).toBe(5);
+    expect(component.page()).toBe(1);
+    expect(requestedFilters.at(-1)?.categoryId).toBe(5);
+
+    const event = { target: { value: '2' } } as unknown as Event;
+    component.selectBrand(event);
+    expect(component.selectedBrand()).toBe(2);
+    expect(component.page()).toBe(1);
+    expect(requestedFilters.at(-1)?.brandId).toBe(2);
+
+    component.selectCategory(null);
+    expect(component.selectedCategory()).toBeNull();
+    expect(requestedFilters.at(-1)?.categoryId).toBeUndefined();
+  });
 });
