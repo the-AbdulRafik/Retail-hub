@@ -84,4 +84,57 @@ describe('ProductDetails', () => {
     expect(fixture.nativeElement.textContent).toContain('Product 4');
     expect(fixture.nativeElement.querySelector('[role="alert"]')).toBeNull();
   });
+
+  it('increments and decrements quantity bounded by stock quantity and minimum of 1', () => {
+    const component = fixture.componentInstance;
+    expect(component.quantity()).toBe(1);
+
+    component.increaseQuantity();
+    expect(component.quantity()).toBe(2);
+
+    component.increaseQuantity();
+    expect(component.quantity()).toBe(3);
+
+    // Stock quantity is 3; cannot exceed 3
+    component.increaseQuantity();
+    expect(component.quantity()).toBe(3);
+
+    component.decreaseQuantity();
+    expect(component.quantity()).toBe(2);
+
+    component.decreaseQuantity();
+    expect(component.quantity()).toBe(1);
+
+    // Cannot go below 1
+    component.decreaseQuantity();
+    expect(component.quantity()).toBe(1);
+  });
+
+  it('adds product to cart and shows success confirmation', () => {
+    const component = fixture.componentInstance;
+    component.addToCart();
+    fixture.detectChanges();
+
+    expect(component.message()).toContain('Product 1 added to your cart');
+    expect(component.messageType()).toBe('success');
+    expect(component.cartItemCount()).toBe(1);
+
+    const successElem = fixture.nativeElement.querySelector('.success-message');
+    expect(successElem).toBeTruthy();
+    expect(successElem.textContent).toContain('Product 1');
+  });
+
+  it('disables add to cart button when product is out of stock', () => {
+    fixture.componentInstance.product.set({
+      ...createProduct(5),
+      stockQuantity: 0,
+    });
+    fixture.detectChanges();
+
+    const addBtn = fixture.nativeElement.querySelector('.add-cart-button') as HTMLButtonElement;
+    expect(addBtn.disabled).toBe(true);
+
+    const stockStatus = fixture.nativeElement.querySelector('.stock-status');
+    expect(stockStatus.textContent).toContain('Out of stock');
+  });
 });
